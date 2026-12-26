@@ -1,7 +1,19 @@
-### FORK FOR [CapyScheme](https://github.com/playx18/capyscheme)
+### FORK FOR [CapyScheme](https://github.com/CapyScheme/capyscheme)
 
-This MMTk branch is fork for CapyScheme which includes experimental features that might not yet be in MMTk upstream, currently 3 new GC plans ported from OpenJ9. 
+This MMTk repository is a special fork for CapyScheme. For issues create them on original [mmtk-core](https://github.com/mmtk/mmtk-core) if they are related to upstream or in [CapyScheme](https://github.com/CapyScheme/capyscheme) if they are related to features in our fork. 
 
+## Features
+
+- ConcurrentGenImmix - OpenJ9 inspired Concurrent Generational Immix collector.
+  - Aging semispace nursery with pause targeted DNSS nursery sizing.
+  - Concurrent marking and sweeping of Immix blocks interleaved with nursery scavenging.
+- IncrementalMarkSweep - Incremental Yuasa-SATB mark-sweep GC:
+  - MMU scheduler with exact sliding window which allows us to enforce per-beat pause budgets.
+  - Time-sliced marking, incremental block sweeping.
+- Regional - G1 inspired regional collector:
+  - Partial collections budgeted on pause times (nursery + young survivor + old defrag/DCSS/sampling).
+  - Both SATB and card-table based write barriers for global marking (GMP) between partial collections.
+  
 # MMTk
 
 [![crates.io](https://img.shields.io/crates/v/mmtk.svg)](https://crates.io/crates/mmtk)
